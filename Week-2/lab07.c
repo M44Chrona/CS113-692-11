@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    char x_str[5], y_str[5];
+
+    fgets(x_str, 5, stdin);
+    fgets(y_str, 5, stdin);
+
+    int x = atoi(x_str);
+    int y = atoi(y_str);
+
+    if (x == 0 && y > 0) {
+        printf("North");
+    } else if (x > 0 && y > 0) {
+        printf("North-east");
+    } else if (x > 0 && y == 0) {
+        printf("East");
+    } else if (x > 0 && y < 0) {
+        printf("South-east");
+    } else if (x == 0 && y < 0) {
+        printf("South");
+    } else if (x < 0 && y < 0) {
+        printf("South-west");
+    } else if (x < 0 && y == 0) {
+        printf("West");
+    } else if (x < 0 && y > 0) {
+        printf("North-west");
+    } else {
+        printf("Center");
+    }
+
+    return 0;
+}
